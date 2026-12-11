@@ -22,7 +22,7 @@
     }
     .box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background-color: #1e293b;
       border: 1px solid #334155;
       border-radius: 14px;
@@ -39,39 +39,99 @@
       text-align: center;
       margin-bottom: 20px;
     }
-    .links {
+    .list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    a {
-      display: block;
-      text-decoration: none;
-      color: #f8fafc;
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background-color: #0f172a;
       border: 1px solid #334155;
-      padding: 13px 16px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 500;
-      transition: border-color 0.2s, background-color 0.2s;
     }
-    a:hover {
+    .row a {
+      text-decoration: none;
+      color: #f8fafc;
+      font-size: 0.96rem;
+      font-weight: 500;
+      flex: 1;
+      padding: 4px 0;
+    }
+    .row a:hover {
+      color: #38bdf8;
+    }
+    .copy-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .copy-btn:hover {
       border-color: #38bdf8;
       background-color: #172554;
+    }
+    .copy-btn.copied {
+      border-color: #22c55e;
+      color: #4ade80;
     }
   </style>
 </head>
 <body>
   <div class="box">
     <h1>LFS Player</h1>
-    <p>Select a page to open</p>
-    <div class="links">
-      <a href="Privacy%20Policy.html">Privacy Policy</a>
-      <a href="Developer%20Info.html">Developer Info</a>
-      <a href="Social%20Media.html">Social Media</a>
-      <a href="Donate.html">Donate</a>
+    <p>Open a page or copy its link</p>
+    <div class="list">
+      <div class="row">
+        <a href="Privacy%20Policy.html">Privacy Policy</a>
+        <button class="copy-btn" data-path="Privacy%20Policy.html">Copy</button>
+      </div>
+      <div class="row">
+        <a href="Developer%20Info.html">Developer Info</a>
+        <button class="copy-btn" data-path="Developer%20Info.html">Copy</button>
+      </div>
+      <div class="row">
+        <a href="Social%20Media.html">Social Media</a>
+        <button class="copy-btn" data-path="Social%20Media.html">Copy</button>
+      </div>
+      <div class="row">
+        <a href="Donate.html">Donate</a>
+        <button class="copy-btn" data-path="Donate.html">Copy</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const fullUrl = new URL(btn.dataset.path, window.location.href).href;
+        try {
+          await navigator.clipboard.writeText(fullUrl);
+        } catch {
+          const temp = document.createElement("input");
+          temp.value = fullUrl;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        const originalText = btn.textContent;
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    });
+  </script>
 </body>
 </html>
